@@ -37,6 +37,16 @@
         };
     };
 
+    macros {
+        // leave the game layer, then open the in-game chat
+        game_chat: game_chat {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <50>;
+            bindings = <&macro_tap &to 0 &kp T>;
+        };
+    };
+
     combos {
         compatible = "zmk,combos";
 
@@ -82,6 +92,22 @@
             key-positions = <7 8>;
             layers = <0>;
             timeout-ms = <30>;
+        };
+
+        // game: J+K -> base layer + open chat
+        g_chat {
+            bindings = <&game_chat>;
+            key-positions = <16 17>;
+            layers = <7>;
+            timeout-ms = <50>;
+        };
+
+        // game: K+L -> base layer
+        g_exit {
+            bindings = <&to 0>;
+            key-positions = <17 18>;
+            layers = <7>;
+            timeout-ms = <50>;
         };
     };
 
@@ -144,10 +170,29 @@
 
         device {
             bindings = <
-       &none       &kp C_BRIGHTNESS_DEC  &kp C_BRIGHTNESS_INC  &none             &none    &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
-       &kp K_MUTE  &kp C_VOLUME_DOWN     &kp C_VOLUME_UP       &kp C_PLAY_PAUSE  &none    &none         &none         &none         &none         &none
-&none  &none       &none                 &none                 &bootloader       &none    &none         &bootloader   &none         &none         &none         &bt BT_CLR
-                                         &none                 &none             &none    &none         &none         &none
+       &none  &none  &none  &none        &none    &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &bt BT_SEL 3  &bt BT_SEL 4
+       &none  &none  &none  &bootloader  &none    &none         &to 7         &none         &none         &bootloader
+&none  &none  &none  &none  &none        &none    &none         &none         &none         &none         &none         &bt BT_CLR
+                     &none  &none        &none    &none         &none         &none
+            >;
+        };
+
+        // WASD is shifted one column right (physical ESDF)
+        game {
+            bindings = <
+          &kp Q &kp LEFT_CONTROL  &kp W  &kp E  &kp R    &kp Y          &kp T      &kp I      &kp O    &kp P
+          &kp LEFT_SHIFT  &kp A   &kp S  &kp D  &kp F    &kp H          &kp J      &kp K      &kp L    &kp SEMI
+&kp ESC   &kp LEFT_ALT    &kp Z   &kp X  &kp C  &kp V    &kp N          &kp M      &kp COMMA  &kp DOT  &kp FSLH  &kp APOS
+                          &mo 8   &kp SPACE  &kp TAB     &kp BACKSPACE  &kp SPACE  &kp ENTER
+            >;
+        };
+
+        game_extra {
+            bindings = <
+          &kp N1  &kp N2  &trans  &kp N3  &kp N4    &trans  &kp N7  &kp N8  &kp N9  &trans
+          &kp N4  &trans  &trans  &trans  &kp N5    &trans  &kp N4  &kp N5  &kp N6  &trans
+&trans    &trans  &trans  &trans  &kp G   &trans    &trans  &kp N1  &kp N2  &kp N3  &trans  &trans
+                          &trans  &trans  &trans    &trans  &kp N0  &trans
             >;
         };
     };
