@@ -45,6 +45,19 @@
             wait-ms = <50>;
             bindings = <&macro_tap &to 0 &kp T>;
         };
+
+        // hold Ctrl, wait 50 ms, tap E, release Ctrl
+        game_ctrl_e: game_ctrl_e {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <50>;
+            tap-ms = <30>;
+            bindings
+                = <&macro_press &kp LEFT_CONTROL>
+                , <&macro_tap &kp E>
+                , <&macro_release &kp LEFT_CONTROL>
+                ;
+        };
     };
 
     combos {
@@ -94,18 +107,26 @@
             timeout-ms = <30>;
         };
 
-        // game: J+K -> base layer + open chat
-        g_chat {
-            bindings = <&game_chat>;
-            key-positions = <16 17>;
+        // game: X+C -> Enter (same physical keys as Backspace on base)
+        g_enter {
+            bindings = <&kp ENTER>;
+            key-positions = <23 24>;
             layers = <7>;
             timeout-ms = <50>;
         };
 
-        // game: K+L -> base layer
+        // game: K+L -> base layer + open chat
+        g_chat {
+            bindings = <&game_chat>;
+            key-positions = <17 18>;
+            layers = <7>;
+            timeout-ms = <50>;
+        };
+
+        // game: J+K -> base layer
         g_exit {
             bindings = <&to 0>;
-            key-positions = <17 18>;
+            key-positions = <16 17>;
             layers = <7>;
             timeout-ms = <50>;
         };
@@ -182,7 +203,7 @@
             bindings = <
           &kp Q &kp LEFT_CONTROL  &kp W  &kp E  &kp R    &kp Y          &kp T      &kp I      &kp O    &kp P
           &kp LEFT_SHIFT  &kp A   &kp S  &kp D  &kp F    &kp H          &kp J      &kp K      &kp L    &kp SEMI
-&kp ESC   &kp LEFT_ALT    &kp Z   &kp X  &kp C  &kp V    &kp N          &kp M      &kp COMMA  &kp DOT  &kp FSLH  &kp APOS
+&kp ESC   &kp LEFT_ALT    &kp Z   &kp X  &kp C  &kp V    &kp N          &game_ctrl_e  &kp COMMA  &kp DOT  &kp FSLH  &kp APOS
                           &mo 8   &kp SPACE  &kp TAB     &kp BACKSPACE  &kp SPACE  &kp ENTER
             >;
         };
